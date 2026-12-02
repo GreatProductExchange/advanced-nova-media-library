@@ -86,9 +86,9 @@ class Media extends Field
     }
 
     /**
-     * Set a filename callable callback
+     * Set the filename or a callback that generates it
      *
-     * @param callable $callback
+     * @param callable|string $callback
      *
      * @return $this
      */
@@ -248,6 +248,8 @@ class Media extends Field
                     $media->setFileName(
                         call_user_func($this->setFileNameCallback, $fileName, $fileExtension, $model)
                     );
+                } elseif (is_string($this->setFileNameCallback)) {
+                    $media->setFileName($this->setFileNameCallback);
                 }
 
                 if (is_callable($this->setNameCallback)) {

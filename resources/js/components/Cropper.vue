@@ -31,6 +31,7 @@
           />
 
           <Button
+            ref="updateButton"
             @click.prevent="onSave"
             variant="solid"
             :label="__('Update')"
@@ -82,7 +83,7 @@
       image: function (newValue) {
         if (newValue) {
           this.$nextTick(() => {
-            this.$refs.updateButton.focus();
+            this.$refs.updateButton?.$el.focus();
           })
         }
         this.reset();
